@@ -1,4 +1,5 @@
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
+import 'package:dit_3b_flutter/screens/shop_screen.dart';
 import 'package:flutter/material.dart';
 
 class SigninScreen extends StatefulWidget {
@@ -9,25 +10,29 @@ class SigninScreen extends StatefulWidget {
 }
 
 class _SigninScreenState extends State<SigninScreen> {
+  // Login Function
   void login() {
-    const snackBar = SnackBar(
-                  /// need to set following properties for best effect of awesome_snackbar_content
-                  elevation: 0,
-                  behavior: SnackBarBehavior.floating,
-                  backgroundColor: Colors.transparent,
-                  content: AwesomeSnackbarContent(
-                    title: 'On Snap!',
-                    message:
-                        'This is an example error message that will be shown in the body of snackbar!',
+        Navigator.push(context, MaterialPageRoute(builder: (_) => ShopScreen()));
 
-                    /// change contentType to ContentType.success, ContentType.warning or ContentType.help for variants
-                    contentType: ContentType.success,
-                  ),
-                );
 
-                ScaffoldMessenger.of(context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(snackBar);
+    // const snackBar = SnackBar(
+    //               /// need to set following properties for best effect of awesome_snackbar_content
+    //               elevation: 0,
+    //               behavior: SnackBarBehavior.floating,
+    //               backgroundColor: Colors.transparent,
+    //               content: AwesomeSnackbarContent(
+    //                 title: 'On Snap!',
+    //                 message:
+    //                     'This is an example error message that will be shown in the body of snackbar!',
+
+    //                 /// change contentType to ContentType.success, ContentType.warning or ContentType.help for variants
+    //                 contentType: ContentType.success,
+    //               ),
+    //             );
+
+    //             ScaffoldMessenger.of(context)
+    //               ..hideCurrentSnackBar()
+    //               ..showSnackBar(snackBar);
   }
   @override
   Widget build(BuildContext context) {
@@ -55,6 +60,7 @@ class _SigninScreenState extends State<SigninScreen> {
             const SizedBox(height: 30),
             //Password TextField
             TextField(
+              obscureText: true,
               decoration: InputDecoration(
                 labelText: "Username",
                 border: OutlineInputBorder(),
